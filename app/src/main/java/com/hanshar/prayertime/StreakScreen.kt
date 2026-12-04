@@ -86,6 +86,7 @@ fun StreakScreen(
     repository: PrayerRepository,
     settings: AppSettings,
     todaySchedule: PrayerSchedule?,
+    tomorrowSubuh: String?,
     onOpenSupportDeveloper: () -> Unit = {},
 ) {
     var selected by rememberSaveable { mutableStateOf(StreakTab.PRAYER) }
@@ -147,7 +148,7 @@ fun StreakScreen(
         }
         Box(Modifier.weight(1f)) {
             when (selected) {
-                StreakTab.PRAYER -> PrayerStreakTab(repository, settings, todaySchedule, today, revision, clockTick) { revision++ }
+                StreakTab.PRAYER -> PrayerStreakTab(repository, settings, todaySchedule, today, revision, clockTick, tomorrowSubuh) { revision++ }
                 StreakTab.DONATION -> DonationStreakTab(repository, settings.timezone, todaySchedule, today, revision, clockTick, onOpenSupportDeveloper = onOpenSupportDeveloper) { revision++ }
                 StreakTab.FAST -> FastStreakTab(repository, today, revision) { revision++ }
                 StreakTab.RECITATION -> RecitationStreakTab(repository, today, revision) { revision++ }
@@ -215,6 +216,7 @@ private fun PrayerStreakTab(
     today: LocalDate,
     revision: Int,
     clockTick: Int,
+    tomorrowSubuh: String?,
     onChanged: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -234,7 +236,7 @@ private fun PrayerStreakTab(
                 }
                 val time = schedule.asMap()[prayer] ?: continue
                 val scheduled = LocalDateTime.of(today, LocalTime.parse(time))
-                if (PrayerRules.isMissed(scheduled, now)) {
+                if (missedNow(prayer, schedule, today, scheduled, now, tomorrowSubuh)) {
                     repository.putPrayer(PrayerRecord(today.toString(), prayer, scheduled.toString(), null, PrayerStatus.MISSED.name))
                 }
             }
@@ -260,7 +262,7 @@ private fun PrayerStreakTab(
         val time = schedule.asMap()[prayer] ?: return@count false
         val scheduled = LocalDateTime.of(today, LocalTime.parse(time))
         todayRecords.none { it.prayer == prayer && (it.completedAt != null || it.status == PrayerStatus.MISSED.name) } &&
-                PrayerRules.isMissed(scheduled, now)
+                missedNow(prayer, schedule, today, scheduled, now, tomorrowSubuh)
     }
     val missedCount = records.count { it.status == PrayerStatus.MISSED.name } + inferredMissedToday
     val perfectDays = byDate.filterKeys { it >= today.minusDays(364) }.count { (_, rows) ->
@@ -293,7 +295,7 @@ private fun PrayerStreakTab(
                 val row = todayRecords.firstOrNull { it.prayer == prayer }
                 val inferred = when {
                     row?.status != null -> runCatching { PrayerStatus.valueOf(row.status) }.getOrNull()
-                    PrayerRules.isMissed(scheduled, now) -> PrayerStatus.MISSED
+                    missedNow(prayer, schedule, today, scheduled, now, tomorrowSubuh) -> PrayerStatus.MISSED
                     else -> null
                 }
                 val canMark = row?.completedAt == null && !now.isBefore(scheduled)

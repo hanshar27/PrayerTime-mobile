@@ -80,11 +80,15 @@ fun missedNow(
     date: LocalDate,
     scheduled: LocalDateTime,
     now: LocalDateTime,
+    tomorrowSubuh: String? = null,
 ): Boolean {
     val order = PrayerRules.obligatoryPrayers
     val index = order.indexOf(prayer)
     val nextName = if (index >= 0) order.getOrNull(index + 1) else null
-    val nextTime = nextName?.let { schedule.asMap()[it] }
-    if (nextTime == null) return PrayerRules.isMissed(scheduled, now)
+    if (nextName == null) {
+        val subuhBesok = tomorrowSubuh ?: return false
+        return !now.isBefore(LocalDateTime.of(date.plusDays(1), LocalTime.parse(subuhBesok)))
+    }
+    val nextTime = schedule.asMap()[nextName] ?: return PrayerRules.isMissed(scheduled, now)
     return !now.isBefore(LocalDateTime.of(date, LocalTime.parse(nextTime)))
 }

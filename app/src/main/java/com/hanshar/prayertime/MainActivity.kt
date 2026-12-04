@@ -57,6 +57,9 @@ import java.time.ZoneId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.clip
 
 enum class ScreenTab { HOME, LOCATION, CALENDAR, STREAK, SETTINGS }
 
@@ -246,6 +249,7 @@ private fun HansharApp() {
                             repository = repository,
                             settings = settings,
                             todaySchedule = dashboardMonth?.schedules?.get(localToday),
+                            tomorrowSubuh = dashboardMonth?.schedules?.get(localToday.plusDays(1))?.subuh,
                         )
                         ScreenTab.SETTINGS -> {
                             val page = morePage
@@ -318,7 +322,10 @@ private fun BottomNavigation(selected: ScreenTab, onSelect: (ScreenTab) -> Unit)
     ) {
         items.forEach { (tab, label, icon) ->
             Column(
-                Modifier.weight(1f).clickable { onSelect(tab) },
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable { onSelect(tab) },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(icon, contentDescription = stringResource(label), tint = if (selected == tab) Pink else Muted, modifier = Modifier.size(22.dp))
