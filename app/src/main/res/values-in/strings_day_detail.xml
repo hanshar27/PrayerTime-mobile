@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dd_donation_title">Sedekah Subuh</string>
+    <string name="dd_recorded">Tercatat</string>
+    <string name="dd_outside_window">Di luar waktu</string>
+    <string name="dd_recorded_at">Dicatat %1$s</string>
+    <string name="dd_fast_title">Puasa Sunnah</string>
+    <string name="dd_fast_weekly">Senin–Kamis</string>
+    <string name="dd_fast_bidh">Ayyamul Bidh</string>
+    <string name="dd_fast_not_eligible">Bukan hari puasa sunnah</string>
+    <string name="dd_quran_title">Tilawah Quran</string>
+    <string name="dd_quran_surah_title">Surah %1$s</string>
+    <string name="dd_quran_detail">Ayat %1$d · Halaman %2$d</string>
+    <string name="dd_quran_session">Sesi %1$d</string>
+</resources>

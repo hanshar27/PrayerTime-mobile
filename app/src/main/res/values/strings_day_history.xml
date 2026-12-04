@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dh_on_time">On time</string>
+    <string name="dh_late">Late</string>
+    <string name="dh_missed">Missed</string>
+    <string name="dh_no_record">No record</string>
+    <string name="dh_mosque">Mosque</string>
+    <string name="dh_schedule_marked">Scheduled %1$s · marked %2$s</string>
+    <string name="dh_schedule_only">Scheduled %1$s</string>
+    <string name="dh_sunnah">Sunnah prayers</string>
+    <string name="dh_sunnah_done">Done</string>
+    <string name="dh_sunnah_missed">Missed</string>
+    <string name="dh_close">Close</string>
+</resources>

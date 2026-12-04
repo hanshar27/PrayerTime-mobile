@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBCFE8"/>
+      <stop offset="0.5" stop-color="#F472B6"/>
+      <stop offset="1" stop-color="#DB2777"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0.5" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#1C1A38"/>
+      <stop offset="1" stop-color="#12112A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Latar lingkaran -->
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="244" fill="none" stroke="#2F2B57" stroke-width="6"/>
+
+  <!-- Bulan sabit: lingkaran pink dikurangi lingkaran latar -->
+  <circle cx="232" cy="256" r="130" fill="url(#moon)"/>
+  <circle cx="282" cy="232" r="116" fill="#14132E"/>
+
+  <!-- Bintang -->
+  <polygon fill="#F9A8D4"
+    points="330,164 336.5,181.1 354.7,182 340.5,193.4 345.3,211 330,201 314.7,211 319.5,193.4 305.3,182 323.5,181.1"/>
+
+  <!-- Garis dasar -->
+  <rect x="176" y="400" width="160" height="6" rx="3" fill="#F472B6" opacity="0.55"/>
+</svg>

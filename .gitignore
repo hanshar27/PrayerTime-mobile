@@ -1,0 +1,18 @@
+# Build & cache
+build/
+.gradle/
+.kotlin/
+.cxx/
+captures/
+.idea/
+*.iml
+
+# Rahasia (jangan di-upload)
+local.properties
+*.jks
+*.keystore
+key.properties
+secrets.properties
+
+# Mockup desain (tidak dibutuhkan untuk build)
+design/

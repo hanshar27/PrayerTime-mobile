@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="don_info_button">Donation info</string>
+    <string name="don_title">Where to give charity</string>
+    <string name="don_intro">Trusted channels you can donate through. Tap one to open its official site.</string>
+    <string name="don_dev_sub">Your support helps us continue improving this application</string>
+    <string name="don_note">You can also give directly at your nearest mosque. Hanshar Prayer Time is not affiliated with these organizations and does not process any payment.</string>
+    <string name="don_close">Close</string>
+    <string name="don_org_kasih_palestina">Aid for Palestine · kasihpalestina.com</string>
+    <string name="don_org_taman_zakat">Humanitarian programs · tamanzakat.org</string>
+    <string name="don_org_lazismu">Help Palestine · donasi.lazismu.org</string>
+    <string name="don_org_mizan_amanah">Sharing programs · mizanamanah.org</string>
+    <string name="don_org_zakatpedia">Donation programs · zakatpedia.com</string>
+    <string name="don_org_mitra_yatim">Orphan support · mitrayatim.com</string>
+    <string name="don_org_nucare">Nahdlatul Ulama · nucare.id</string>
+</resources>

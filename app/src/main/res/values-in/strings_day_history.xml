@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dh_on_time">Tepat waktu</string>
+    <string name="dh_late">Terlambat</string>
+    <string name="dh_missed">Terlewat</string>
+    <string name="dh_no_record">Belum ada catatan</string>
+    <string name="dh_mosque">Masjid</string>
+    <string name="dh_schedule_marked">Jadwal %1$s · dicatat %2$s</string>
+    <string name="dh_schedule_only">Jadwal %1$s</string>
+    <string name="dh_sunnah">Sholat Sunnah</string>
+    <string name="dh_sunnah_done">Selesai</string>
+    <string name="dh_sunnah_missed">Terlewat</string>
+    <string name="dh_close">Tutup</string>
+</resources>

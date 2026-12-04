@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="don_info_button">Info donasi</string>
+    <string name="don_title">Tempat menyalurkan sedekah</string>
+    <string name="don_intro">Saluran tepercaya untuk berdonasi. Ketuk salah satu untuk membuka situs resminya.</string>
+    <string name="don_dev_sub">Dukungan Anda membantu kami terus meningkatkan aplikasi ini </string>
+    <string name="don_note">Anda juga bisa berdonasi langsung di masjid terdekat. Hanshar Prayer Time tidak berafiliasi dengan lembaga-lembaga ini dan tidak memproses pembayaran apa pun.</string>
+    <string name="don_close">Tutup</string>
+    <string name="don_org_kasih_palestina">Bantuan untuk Palestina · kasihpalestina.com</string>
+    <string name="don_org_taman_zakat">Program kemanusiaan · tamanzakat.org</string>
+    <string name="don_org_lazismu">Bantu Palestina · donasi.lazismu.org</string>
+    <string name="don_org_mizan_amanah">Program berbagi · mizanamanah.org</string>
+    <string name="don_org_zakatpedia">Program donasi · zakatpedia.com</string>
+    <string name="don_org_mitra_yatim">Santunan yatim · mitrayatim.com</string>
+    <string name="don_org_nucare">Nahdlatul Ulama · nucare.id</string>
+</resources>

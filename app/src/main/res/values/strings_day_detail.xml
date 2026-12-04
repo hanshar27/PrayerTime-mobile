@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dd_donation_title">Dawn charity</string>
+    <string name="dd_recorded">Recorded</string>
+    <string name="dd_outside_window">Outside window</string>
+    <string name="dd_recorded_at">Recorded at %1$s</string>
+    <string name="dd_fast_title">Sunnah fasting</string>
+    <string name="dd_fast_weekly">Mon–Thu</string>
+    <string name="dd_fast_bidh">Ayyamul Bidh</string>
+    <string name="dd_fast_not_eligible">Not a fasting day</string>
+    <string name="dd_quran_title">Quran recitation</string>
+    <string name="dd_quran_surah_title">Surah %1$s</string>
+    <string name="dd_quran_detail">Ayah %1$d · Page %2$d</string>
+    <string name="dd_quran_session">Session %1$d</string>
+</resources>
